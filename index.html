@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="日本の健康機能食品に関する最新規制・ニュースをAIでリアルタイムモニタリング">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="健食モニター">
+  <meta property="og:title" content="日本 健康機能食品 モニター">
+  <meta property="og:description" content="消費者庁・厚生労働省などの最新情報をAIが収集・要約">
+  <meta property="og:type" content="website">
+  <title>日本 健康機能食品 モニター</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-icon">🏥</div>
+      <div>
+        <div class="brand-name">健食モニター</div>
+        <div class="brand-sub">JP Health Food Monitor</div>
+      </div>
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        LIVE
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" id="btnRefresh" title="更新">⟳</button>
+      <button class="btn-scan" id="btnScan">⟳ <span>最新情報を取得</span></button>
+    </div>
+  </header>
+
+  <!-- ── BODY ── -->
+  <main class="app-body">
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">取得件数</div>
+        <div class="stat-value" id="statTotal">—</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">行政機関</div>
+        <div class="stat-value" id="statGov">—</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">メディア</div>
+        <div class="stat-value" id="statMedia">—</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">回収・注意</div>
+        <div class="stat-value" id="statRecall">—</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+      <div class="source-tabs" id="sourceTabs"></div>
+      <div class="category-tabs" id="catTabs"></div>
+    </div>
+
+    <!-- Article List -->
+    <div class="section-heading">
+      <span class="section-title">最新情報</span>
+      <span class="section-count" id="articleCount">—</span>
+    </div>
+
+    <div id="articlesList">
+      <div class="empty-state">
+        <div class="empty-icon">📡</div>
+        <div>「最新情報を取得」を押して<br>AIが最新情報を収集します<br><span style="color:var(--text3);font-size:11px;display:block;margin-top:6px;" id="lastUpdated"></span></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── LAST UPDATED (hidden, updated by JS) ── -->
+  <span id="lastUpdated" style="display:none;"></span>
+
+  <!-- ── PWA INSTALL BANNER ── -->
+  <div class="install-banner" id="installBanner">
+    <span>📱 ホーム画面に追加してアプリとして使えます</span>
+    <button class="btn-install" onclick="installApp()">追加する</button>
+    <button class="btn-dismiss" onclick="dismissInstall()">✕</button>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
